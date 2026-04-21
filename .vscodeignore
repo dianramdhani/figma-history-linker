@@ -1,0 +1,11 @@
+.vscode/**
+.codex
+src/**
+tsconfig.json
+prd.md
+!dist/**
+node_modules/**
+!node_modules/minimatch/**
+!node_modules/brace-expansion/**
+!node_modules/balanced-match/**
+coverage/**

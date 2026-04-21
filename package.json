@@ -1,0 +1,117 @@
+{
+  "name": "figma-history-linker",
+  "displayName": "Figma History Linker",
+  "description": "Open the closest Figma version for the currently selected line based on Git blame history.",
+  "version": "1.0.0",
+  "publisher": "dianramdhani",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dianramdhani/figma-history-linker.git"
+  },
+  "homepage": "https://github.com/dianramdhani/figma-history-linker#readme",
+  "bugs": {
+    "url": "https://github.com/dianramdhani/figma-history-linker/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:figmaHistoryLinker.showHistory",
+    "onCommand:figmaHistoryLinker.setAccessToken",
+    "onCommand:figmaHistoryLinker.openLatestFigmaFile"
+  ],
+  "main": "dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "figmaHistoryLinker.showHistory",
+        "title": "Figma History Linker: Show Figma History"
+      },
+      {
+        "command": "figmaHistoryLinker.setAccessToken",
+        "title": "Figma History Linker: Set Access Token"
+      },
+      {
+        "command": "figmaHistoryLinker.openLatestFigmaFile",
+        "title": "Figma History Linker: Open Latest Figma File"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "figmaHistoryLinker.showHistory",
+          "group": "navigation@25",
+          "when": "editorTextFocus"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Figma History Linker",
+      "properties": {
+        "figmaHistoryLinker.fileMappings": {
+          "type": "array",
+          "default": [],
+          "description": "Maps workspace-relative file patterns to Figma file keys.",
+          "items": {
+            "type": "object",
+            "required": [
+              "filePattern",
+              "figmaFileKey"
+            ],
+            "properties": {
+              "filePattern": {
+                "type": "string",
+                "description": "Glob pattern relative to the workspace root."
+              },
+              "figmaFileKey": {
+                "type": "string",
+                "description": "Figma file key."
+              }
+            }
+          }
+        },
+        "figmaHistoryLinker.maxDaysDifference": {
+          "type": "number",
+          "default": 7,
+          "minimum": 0,
+          "description": "Maximum difference in days between the commit timestamp and the matched Figma version."
+        },
+        "figmaHistoryLinker.preferPastVersionOnTie": {
+          "type": "boolean",
+          "default": true,
+          "description": "Prefer a version older than the commit when two candidates are equally close."
+        },
+        "figmaHistoryLinker.openInBrowser": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open Figma URLs in the default browser."
+        },
+        "figmaHistoryLinker.enableDebugLogs": {
+          "type": "boolean",
+          "default": false,
+          "description": "Write verbose debugging information to the Figma History Linker output channel."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "watch": "tsc -w -p .",
+    "test": "node --test dist/test/**/*.test.js",
+    "package": "vsce package",
+    "pretest": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.7.2",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.6.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "minimatch": "^10.0.3"
+  }
+}
